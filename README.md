@@ -1,229 +1,242 @@
-# Java Student Management System
+# Student Management System
 
-A beginner-friendly **Core Java console application** designed to manage student records using Object-Oriented Programming (OOP) concepts, collections, input validation, and file handling.
+A menu-driven console application written in Core Java (JDK 17 or newer).
+No frameworks, no database, no Maven or Gradle. Records are stored in a text file.
 
-The application allows users to perform basic student record management operations through an interactive menu. Student information is stored in a text file, allowing records to be retrieved even after restarting the application.
+## 1. Project structure
 
-## Project Overview
-
-The Student Management System provides a simple way to maintain student information, including student ID, name, department, age, and marks.
-
-The project is developed using Core Java and follows a modular structure by separating the application into four classes, each responsible for a specific task.
-
-## Features
-
-- **Add Student:** Add new student records with validated information.
-- **Display Students:** View all available student records.
-- **Search Student:** Find a student using their ID.
-- **Update Student:** Modify existing student information.
-- **Delete Student:** Remove a student record with confirmation.
-- **Duplicate ID Prevention:** Prevents duplicate student IDs without considering letter case.
-- **Input Validation:** Validates student details, age, and marks.
-- **Grade Calculation:** Calculates grades automatically based on student marks.
-- **Class Average:** Calculates the average marks of all students.
-- **File Persistence:** Saves student records in a text file and loads them when the application starts.
-
-## Technologies Used
-
-- Java 17
-- Core Java
-- Object-Oriented Programming (OOP)
-- ArrayList
-- Scanner
-- Java Exception Handling
-- Java File Handling
-- Java NIO
-
-## OOP Concepts Demonstrated
-
-| Concept | Application |
-|---|---|
-| Classes and Objects | Represents students and manages application operations |
-| Encapsulation | Uses private fields with getters and setters |
-| Constructors | Initializes student objects |
-| Methods | Separates operations into reusable methods |
-| Composition | StudentManager uses StudentFileHandler |
-| Collections | Uses ArrayList to maintain student records |
-
-## Project Structure
-
-```text
+```
 StudentManagementSystem/
-│
-├── src/
-│   ├── Main.java
-│   ├── Student.java
-│   ├── StudentManager.java
-│   └── StudentFileHandler.java
-│
-├── data/
-│   └── students.txt
-│
-├── out/
-│   └── Compiled class files
-│
-└── README.md
+|-- src/
+|   |-- Main.java                 menu and user input
+|   |-- Student.java              one student
+|   |-- StudentManager.java       list of students and operations on it
+|   |-- StudentFileHandler.java   reading and writing the file
+|-- data/
+|   |-- students.txt              saved records (starts empty)
+|-- README.md
 ```
 
-## Class Responsibilities
+Each student has one marks value, so menu option 6 shows the **class average**.
 
-### 1. Main.java
-- Acts as the entry point of the application.
-- Displays the interactive menu.
-- Reads and validates user input.
-- Calls the appropriate StudentManager methods.
+## 2. Setup on Windows with VS Code
 
-### 2. Student.java
-- Represents an individual student.
-- Stores student details using private fields.
-- Provides constructors, getters, and setters.
-- Validates student information.
-- Calculates grades based on marks.
+1. Install JDK 17 or newer (for example Eclipse Temurin from adoptium.net).
+   In the installer, enable **Add to PATH** and **Set JAVA_HOME**.
+2. Install Visual Studio Code.
+3. In VS Code, open Extensions (Ctrl+Shift+X) and install **Extension Pack for Java**.
+4. Extract the project ZIP.
+5. Choose **File > Open Folder** and select the `StudentManagementSystem` folder
+   (the one that directly contains `src` and `data`).
+6. Open a terminal with **Terminal > New Terminal**.
 
-### 3. StudentManager.java
-- Maintains student records using ArrayList.
-- Implements add, search, update, and delete operations.
-- Displays student information.
-- Calculates the class average.
-- Coordinates file saving after record modifications.
+### Check the JDK
 
-### 4. StudentFileHandler.java
-- Handles reading and writing student records.
-- Loads previously saved records when the application starts.
-- Saves records to a text file.
-- Uses a temporary file during the save process.
-
-## Validation Rules
-
-| Field | Validation |
-|---|---|
-| Student ID | Cannot be empty; duplicate IDs are rejected |
-| Name | Cannot be empty |
-| Department | Cannot be empty |
-| Age | Must be between 15 and 100 |
-| Marks | Must be between 0 and 100 |
-
-The pipe character (`|`) is reserved as the file's field separator.
-
-## Grade Calculation
-
-| Marks | Grade |
-|---|---|
-| 90 and above | A |
-| 80–89.99 | B |
-| 70–79.99 | C |
-| 60–69.99 | D |
-| Below 60 | F |
-
-## How to Run the Project
-
-### Prerequisites
-- JDK 17 or newer
-- VS Code or any Java-supported IDE
-- Command Prompt or terminal
-
-### Step 1: Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/java-student-management-system.git
+```
+java -version
+javac -version
 ```
 
-### Step 2: Open the project folder
+Both should show 17 or higher. If `javac` is "not recognized", the JDK `bin` folder
+is not on PATH. Reinstall with that option enabled, then restart VS Code.
 
-```bash
-cd java-student-management-system
+### Compile
+
 ```
-
-### Step 3: Compile the Java files
-
-```bash
 javac -d out src/*.java
 ```
 
-### Step 4: Run the application
+`-d out` puts the compiled `.class` files in an `out` folder.
 
-```bash
+### Run
+
+```
 java -cp out Main
 ```
 
-**Important:** Run the commands from the project root folder containing `src` and `data`, because the application uses a relative data-file path.
+`-cp out` tells Java where to find the classes. `Main` is the class with the `main` method.
 
-## Data Storage
+**Always run from the `StudentManagementSystem` folder.** The file path `data/students.txt`
+is relative to the folder you run from. The program prints the full path at startup,
+so you can check which file it is using. Compile again after every code change.
 
-Student records are stored in:
+## 3. Sample input and output
 
-```text
-data/students.txt
+Text after each prompt is what the user types. The menu is shown only once here.
+
+```
+Loaded 0 student(s) from C:\...\StudentManagementSystem\data\students.txt
+
+===== Student Management System =====
+1. Add student
+2. Display all students
+3. Search student by ID
+4. Update student
+5. Delete student
+6. Show class average
+7. Exit
+Enter your choice: 1
+Student ID: S101
+Name: Asha Rao
+Department: AIML
+Age (15-100): abc
+Please enter a whole number.
+Age (15-100): 20
+Marks (0-100): 101
+Marks must be between 0 and 100.
+Marks (0-100): 91.5
+Student added successfully.
+
+Enter your choice: 1
+Student ID: s101
+A student with this ID already exists.
+
+Enter your choice: 2
+ID         Name                 Department   Age  Marks  Grade
+--------------------------------------------------------------
+S101       Asha Rao             AIML         20   91.50  A
+Total students: 1
+
+Enter your choice: 6
+Class average: 91.50
+
+Enter your choice: 7
+Goodbye!
 ```
 
-Each student record is stored in the following format:
+## 4. How the program works
 
-```text
-studentID|name|department|age|marks
+### How it starts
+1. Java runs the `main` method in `Main`.
+2. `main` creates a `StudentFileHandler`.
+3. It creates a `StudentManager` and gives it the file handler.
+4. The manager's constructor loads all saved students from the file.
+5. A `while` loop shows the menu until you choose 7.
+
+### How the classes talk to each other
+
+```
+You --> Main --> StudentManager --> StudentFileHandler --> students.txt
+                      |
+                      +--> ArrayList of Student objects
 ```
 
-Example:
+`Main` only talks to the user. It calls methods such as `manager.addStudent(student)`.
+The manager does the work and returns a result (`true`, `false`, or a `Student`),
+and `Main` prints a message.
 
-```text
-S101|Ravi|Computer Science|20|85.5
-S102|Priya|Artificial Intelligence|21|92.0
+### How Student objects are created
+
+```java
+Student student = new Student("S101", "Asha Rao", "AIML", 20, 91.5);
 ```
 
-The application loads existing records when it starts and saves successful record modifications to the file.
+`new` creates an object and runs the constructor, which checks and stores each value.
+This happens in two places: when you add a student, and when a line is read from the file.
 
-## Testing and Verification
+### How ArrayList stores them
+`ArrayList<Student>` is a list that grows and shrinks automatically. It holds references
+to `Student` objects. We use `add` to insert, `remove` to delete, `size` to count,
+and a `for` loop to visit every student.
 
-The project was compiled and executed using **JDK 17**.
+### What each menu option does
 
-Functional testing in a temporary project copy covered:
+| Option | What happens |
+|---|---|
+| 1 Add | Reads the ID and rejects a duplicate, reads the other fields, creates a `Student`, adds it to the list, saves |
+| 2 Display | Loops over the list and prints one row per student with the grade |
+| 3 Search | `findStudent` compares IDs one by one and returns the student or `null` |
+| 4 Update | Finds the student, reads new values (Enter keeps the old one), calls setters, saves. The ID cannot change |
+| 5 Delete | Finds the student, asks y/n, removes it from the list, saves |
+| 6 Average | Adds all marks and divides by the number of students |
+| 7 Exit | Ends the loop. Nothing is lost because every change was already saved |
 
-- Adding multiple student records.
-- Rejecting duplicate student IDs.
-- Searching for existing and non-existing students.
-- Updating and deleting student records.
-- Handling invalid age and marks inputs.
-- Handling invalid menu choices.
-- Calculating class averages and grades.
-- Saving and retrieving records after restarting the application.
-- Handling a missing data file and malformed records.
+Grades: A is 90 and above, B is 80 to below 90, C is 70 to below 80,
+D is 60 to below 70, F is below 60. So 89.5 is a B.
 
-The original data file was preserved during testing.
+## 5. Responsibility of each file
 
-## Project Limitations
+- **Student.java**: the blueprint of a student. Private fields, constructor, getters,
+  setters with validation, and `getGrade()`. The grade is calculated when needed,
+  so it can never disagree with the marks.
+- **StudentManager.java**: owns the `ArrayList`. Add, find, update, delete, average,
+  display, and duplicate ID prevention (ignoring upper/lower case).
+- **StudentFileHandler.java**: the only class that knows about the file and its format.
+- **Main.java**: the menu, reading input, and showing messages.
 
-- Console-based application; no graphical user interface.
-- Uses text-file storage instead of a database.
-- Designed for single-user use.
-- Does not include authentication or concurrent-access protection.
-- No automated JUnit test suite is currently included.
+## 6. How file persistence works
 
-## Learning Outcomes
+Objects in an `ArrayList` live in memory and disappear when the program ends.
+To keep them, each student is written as one line of text:
 
-Through this project, I practised:
+```
+S101|Asha Rao|AIML|20|91.5
+```
 
-- Applying Object-Oriented Programming principles in Java.
-- Organizing code into multiple classes.
-- Managing collections using ArrayList.
-- Implementing CRUD operations.
-- Validating user input.
-- Handling exceptions.
-- Reading and writing files in Java.
-- Separating application logic from data storage.
+- **Loading:** read line by line, `split` each line at `|`, convert age and marks to
+  numbers, create a `Student`, add it to the list.
+- **Saving:** after every add, update or delete, write the whole list to `students.tmp`,
+  then move it over `students.txt`. If writing fails, the old file is still there.
+- **Failed save:** the manager undoes the change in memory, so memory and file stay the same.
+- **Damaged file:** if a line is invalid or an ID appears twice, the program shows the
+  problem and stops, so that nothing gets overwritten.
 
-## Future Enhancements
+Because `|` separates the fields, it is not allowed inside an ID, name or department.
+Use English letters for names; other scripts may not display correctly in a Windows terminal.
 
-- Integrate a database such as MySQL.
-- Develop a graphical user interface.
-- Add student login and administrator functionality.
-- Introduce automated unit testing.
-- Improve file-storage reliability and concurrent-access handling.
+## 7. Java and OOP concepts used
 
-## Author
+| Concept | Meaning | Where |
+|---|---|---|
+| Class | A blueprint | `Student` |
+| Object | A real thing built from a class | `new Student(...)` |
+| Encapsulation | Keep data private and control access through methods | `Student` fields and setters |
+| Abstraction (simple form) | Use a method without knowing its inner steps | `Main` calls `addStudent` and never touches the file |
+| Constructor | Sets up a new object | `Student(...)`, `StudentManager(...)` |
+| Composition | One object holds and uses others | `StudentManager` has a file handler and a list |
+| `this` | The current object | `this.name = name.trim()` |
+| `static` | Belongs to the class, not to one object | `Student.isValidAge`, `printRow`, input helpers |
+| `final` | The variable cannot be reassigned | `Student.id` |
+| Exception handling | React to errors without crashing | `try/catch` for `NumberFormatException`, `IOException` |
+| try-with-resources | Closes a file automatically | `StudentFileHandler` |
 
-**Hasini Marella**
+Inheritance, interfaces and run-time polymorphism are **not** used, because this
+project does not need them. Say so honestly if asked, and learn them separately.
 
-GitHub: https://github.com/hasinimarella
+`case "1" -> ...` is the newer `switch` style (Java 14+). It needs no `break`.
 
----
+## 8. Manual testing checklist
 
-*This project was developed as a learning project to strengthen my Core Java programming and Object-Oriented Programming skills.*
+- [ ] Starts with an empty `students.txt` and shows "Loaded 0 student(s)"
+- [ ] Option 2 and option 6 on an empty list show "No student records found."
+- [ ] Add a valid student
+- [ ] Empty ID is rejected
+- [ ] Duplicate ID is rejected, including different case (`s101`)
+- [ ] Age `abc`, `5` and `200` are rejected
+- [ ] Marks `-1`, `101` and `xyz` are rejected; `0` and `100` are accepted
+- [ ] Marks 90, 80, 70, 60, 59 give grades A, B, C, D, F
+- [ ] Menu input `9`, `abc` and an empty line do not crash
+- [ ] Search finds an existing ID and reports a missing one
+- [ ] Update one field and press Enter for the rest
+- [ ] Delete with `n` keeps the record; delete with `y` removes it
+- [ ] Class average matches your own calculation
+- [ ] Exit, run again, and confirm that adds, updates and deletes were kept
+
+## 9. Likely interview questions
+
+**Why ArrayList and not an array?** An array has a fixed size. An ArrayList grows as needed.
+
+**Why are fields private?** So that other code cannot set invalid values such as marks of 500.
+
+**Why not use `nextInt()`?** It leaves the newline in the input, so the next `nextLine()`
+returns an empty string. I read whole lines and convert them with `Integer.parseInt`.
+
+**Why `equalsIgnoreCase` and not `==`?** `==` checks whether two references point to the
+same object. `equalsIgnoreCase` compares the text.
+
+**What is the time complexity of search?** O(n), because it checks students one by one.
+
+**How would you make search faster?** Use a `HashMap` with the ID as the key.
+
+**What are the limitations?** One user at a time, one marks value per student, and the whole
+file is rewritten on every change. A database with JDBC would be the next step.
